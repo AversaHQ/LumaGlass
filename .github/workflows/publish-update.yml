@@ -1,0 +1,60 @@
+name: Publish automatic update manifest
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-manifest
+  cancel-in-progress: false
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate manifest from latest stable signed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/"$GITHUB_REPOSITORY"/releases/latest > release.json
+          jq -e '.draft == false and .prerelease == false' release.json
+          tag=$(jq -r .tag_name release.json)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern LumaGlass.apk --dir "$RUNNER_TEMP"
+          apk="$RUNNER_TEMP/LumaGlass.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          test -n "$tools"
+          "$tools" verify --print-certs "$apk" > "$RUNNER_TEMP/signer.txt"
+          grep -Fqi '9f8040154a2a66dbe68e8a0b21b1ab202f80ee86e802641ee06fda144fe07c07' "$RUNNER_TEMP/signer.txt"
+          "$(dirname "$tools")/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          export APK="$apk"
+          python3 - <<'PY'
+          import json, os, re, hashlib, pathlib
+          release = json.load(open('release.json'))
+          badging = pathlib.Path(os.environ['RUNNER_TEMP'], 'badging.txt').read_text()
+          match = re.search(r"package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'", badging)
+          assert match and match[1] == 'com.luma.iptv', 'Wrong APK package'
+          code, name = int(match[2]), match[3]
+          assert release['tag_name'] == 'v' + name, 'Release tag and APK version differ'
+          asset = next(a for a in release['assets'] if a['name'] == 'LumaGlass.apk')
+          digest = hashlib.sha256(pathlib.Path(os.environ['APK']).read_bytes()).hexdigest()
+          assert not asset.get('digest') or asset['digest'] == 'sha256:' + digest
+          old = json.load(open('update.json'))
+          assert code >= old['versionCode'], 'Refusing version downgrade'
+          assert code != old['versionCode'] or digest == old['sha256'], 'Version code must increase for a changed APK'
+          manifest = dict(versionCode=code, versionName=name, apkUrl=asset['browser_download_url'], sha256=digest, releaseNotes=release.get('body') or '')
+          pathlib.Path('update.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
+          rm release.json
+      - name: Commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish automatic update manifest"
+            git push origin HEAD:main
+          fi
