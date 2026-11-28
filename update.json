@@ -3,5 +3,5 @@
   "versionName": "1.0.8",
   "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.8/LumaGlass.apk",
   "sha256": "84cb5c959d545c9400a34f5573700e4fb272b30617398e4b56c685563fccb973",
-  "releaseNotes": "Movies and Series video previews with sound and optional disable setting."
+  "releaseNotes": "## What's new in v1.0.8\r\n\r\n- Netflix-style automatic video previews for Movies and Series.\r\n- Faster preview startup when highlighting content.\r\n- Ten-second previews with sound, starting five minutes into the content.\r\n- Automatic cancellation when navigating between cards.\r\n- Option to disable background video previews under Settings \u2192 Player.\r\n- Existing smooth navigation and Sports playback preserved."
 }
