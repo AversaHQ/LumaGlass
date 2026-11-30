@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "1.0.8",
-  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.8/LumaGlass.apk",
-  "sha256": "84cb5c959d545c9400a34f5573700e4fb272b30617398e4b56c685563fccb973",
-  "releaseNotes": "## What's new in v1.0.8\r\n\r\n- Netflix-style automatic video previews for Movies and Series.\r\n- Faster preview startup when highlighting content.\r\n- Ten-second previews with sound, starting five minutes into the content.\r\n- Automatic cancellation when navigating between cards.\r\n- Option to disable background video previews under Settings \u2192 Player.\r\n- Existing smooth navigation and Sports playback preserved."
+  "versionCode": 10,
+  "versionName": "1.0.9",
+  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.9/LumaGlass.apk",
+  "sha256": "66387dfd9119da3bc1ad62d454cb3748b9845c3a11af212392c4204e4bce9437",
+  "releaseNotes": "## LumaGlass v1.0.9\r\n\r\n**Home Screen**\r\n- Redesigned Sky-style navigation and featured content.\r\n- Featured banner showcasing 2026 movie releases.\r\n- Improved programme artwork and live previews.\r\n- Recently Watched screen.\r\n- Playlist update button with Yes/No confirmation.\r\n- Separate app update notification alongside the navigation bar.\r\n- Redesigned global search.\r\n\r\n**TV Guide**\r\n- Improved Sky-style layout.\r\n- Enhanced EPG matching and programme information.\r\n- Browse upcoming programmes using the remote.\r\n- Live mini-player.\r\n- Improved channel navigation and favourites.\r\n\r\n**General**\r\n- Performance improvements.\r\n- Improved remote navigation and focus handling."
 }
