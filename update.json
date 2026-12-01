@@ -3,5 +3,5 @@
   "versionName": "1.0.11",
   "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.11/LumaGlass.apk",
   "sha256": "ac7c4bd2b4b4b3c511ec5cb1c2103ee41b1f72fe83a2c0f734e73a9fd4cf23a7",
-  "releaseNotes": "## LumaGlass v1.0.11 \u2013 Release Notes\r\n\r\n### New features\r\n- **Resume or Restart:** Choose to continue watching or start again.\r\n- **Watched Indicators:** Completed content displays a tick.\r\n- **Last Channel:** Quickly switch between previously watched live channels within the player.\r\n- **Sleep Timer:** Automatically stop playback after 15, 30, 60 or 120 minutes.\r\n- **Audio Selection:** Choose your preferred available audio language.\r\n- **Subtitle Preferences:** Remember your preferred language and subtitle settings.\r\n\r\n### Playback improvements\r\n- Faster live TV and sports playback recovery.\r\n- Reduced stall detection time from 15 seconds to 3 seconds.\r\n- Reduced rebuffering threshold from 2.5 seconds to 1 second.\r\n- Improved buffering recovery to preserve playback position wherever the provider supports it.\r\n- Reduced unnecessary stream restarts and jumps forward during live sporting events."
+  "releaseNotes": "• Resume or restart movies and episodes\n• Watched indicators and last channel\n• Sleep timer and language preferences\n• Faster sports buffering and recovery"
 }
