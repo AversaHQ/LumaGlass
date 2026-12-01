@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "1.0.11",
-  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.11/LumaGlass.apk",
-  "sha256": "ac7c4bd2b4b4b3c511ec5cb1c2103ee41b1f72fe83a2c0f734e73a9fd4cf23a7",
-  "releaseNotes": "New features and improved sports playback."
+  "versionCode": 13,
+  "versionName": "1.0.12",
+  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.12/LumaGlass.apk",
+  "sha256": "ededca06cbdf1aa3c3ba491caf3b8615ade34cb7ec467d26402625a77c7eb33c",
+  "releaseNotes": "## LumaGlass v1.0.12\r\n\r\n- Resolved temporary freezing when returning to Home.\r\n- Improved Home screen responsiveness.\r\n- Optimised memory usage and background loading.\r\n- Reduced unnecessary artwork and programme data loading.\r\n- Improved performance on Android TV boxes."
 }
