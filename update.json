@@ -1,7 +1,7 @@
 {
-  "versionCode": 15,
-  "versionName": "1.0.14",
-  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.14/LumaGlass.apk",
-  "sha256": "bbd0faa1d875c384c38d3ea14c383c1d3c3ff91587f8f6bcdbee91d09db973fc",
-  "releaseNotes": "## Live Playback Recovery\r\n\r\n- Added automatic reconnection for Live TV and Sports.\r\n- Reconnection triggers after 1.4 seconds of stalled playback, subject to the retry cooldown.\r\n- Added protection against continuous reconnection loops.\r\n- Preserved existing playback settings, features and interface designs."
+  "versionCode": 16,
+  "versionName": "1.0.15",
+  "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.15/LumaGlass.apk",
+  "sha256": "db068692ea96a3de6833e13f35389afe4bf97eb2f70f01dc57eb89033fb776dd",
+  "releaseNotes": "## LumaGlass v1.0.15\r\n\r\n### Playback improvements\r\n- Restored the original sports-only fullscreen player architecture.\r\n- Reintroduced native Media3 PlayerView rendering.\r\n- Improved player lifecycle management.\r\n- Separated fullscreen and preview playback.\r\n- Changes designed to reduce playback freezing and interruptions."
 }
