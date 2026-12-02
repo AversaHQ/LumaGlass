@@ -3,5 +3,5 @@
   "versionName": "1.0.14",
   "apkUrl": "https://github.com/AversaHQ/LumaGlass/releases/download/v1.0.14/LumaGlass.apk",
   "sha256": "bbd0faa1d875c384c38d3ea14c383c1d3c3ff91587f8f6bcdbee91d09db973fc",
-  "releaseNotes": "Added automatic Live TV and Sports reconnection after 1.4 seconds of stalled playback, subject to retry cooldown."
+  "releaseNotes": "## Live Playback Recovery\r\n\r\n- Added automatic reconnection for Live TV and Sports.\r\n- Reconnection triggers after 1.4 seconds of stalled playback, subject to the retry cooldown.\r\n- Added protection against continuous reconnection loops.\r\n- Preserved existing playback settings, features and interface designs."
 }
